@@ -1,0 +1,78 @@
+{
+  "A1": {
+    "ayar": {
+      "kanallar": [
+        32,
+        64,
+        128
+      ],
+      "bn": false,
+      "dropout": 0.0,
+      "artir": false,
+      "optimizer": "Adam",
+      "lr": 0.001,
+      "wd": 0.0,
+      "yigin": 128
+    },
+    "param": 1043971,
+    "en_iyi_dogrulama": 5.593473190307617,
+    "en_iyi_donem": 2
+  },
+  "A2": {
+    "ayar": {
+      "kanallar": [
+        32,
+        64,
+        128
+      ],
+      "bn": true,
+      "dropout": 0.3,
+      "artir": false,
+      "optimizer": "Adam",
+      "lr": 0.001,
+      "wd": 0.0,
+      "yigin": 128
+    },
+    "param": 1044195,
+    "en_iyi_dogrulama": 5.161272964477539,
+    "en_iyi_donem": 5
+  },
+  "A3": {
+    "ayar": {
+      "kanallar": [
+        64,
+        128,
+        256
+      ],
+      "bn": true,
+      "dropout": 0.3,
+      "artir": false,
+      "optimizer": "Adam",
+      "lr": 0.001,
+      "wd": 0.0,
+      "yigin": 128
+    },
+    "param": 2238915,
+    "en_iyi_dogrulama": 5.099450084686279,
+    "en_iyi_donem": 4
+  },
+  "A4": {
+    "ayar": {
+      "kanallar": [
+        64,
+        128,
+        256
+      ],
+      "bn": true,
+      "dropout": 0.3,
+      "artir": true,
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "wd": 0.0001,
+      "yigin": 128
+    },
+    "param": 2238915,
+    "en_iyi_dogrulama": 5.12786536916097,
+    "en_iyi_donem": 5
+  }
+}

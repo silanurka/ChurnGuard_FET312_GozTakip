@@ -1,0 +1,16 @@
+# PyTorch'u CUDA destekli kurmak için önce https://pytorch.org adresindeki komutu kullanın, örn.:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+torch>=2.2
+torchvision>=0.17
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+matplotlib>=3.8
+pandas>=2.1
+tqdm>=4.66
+jupyter
+tabulate>=0.9          # 05_sonuclar tablosu için
+# Yalnızca canlı kamera demosu (06_canli_demo.py) için:
+mediapipe>=0.10.20
+opencv-python>=4.9
+pygame>=2.5             # 08_goz_klavye.py için

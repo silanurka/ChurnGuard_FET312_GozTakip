@@ -1,0 +1,32 @@
+# Büyük / yeniden oluşturulabilir dosyalar
+islenmis/*
+modeller/*
+
+# ...ama canlı demo ve oyun için gerekenler depoya girer (toplam ~58 MB):
+!islenmis/istatistikler.json
+!islenmis/bolme.json
+!modeller/modelA_tohum0.pt
+!modeller/modelB_B3_tohum0.pt
+!modeller/face_landmarker.task
+!modeller/modelB_B3_kisisel.pt
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Veri seti (Kaggle'dan indirilir)
+MPIIGaze/
+archive/
+*.mat
+
+# Editör / sistem
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# kişisel veri: kendi yüz/göz görüntülerin — GitHub'a yüklenmez
+kisisel_veri/
+
+# paketler
+*.zip

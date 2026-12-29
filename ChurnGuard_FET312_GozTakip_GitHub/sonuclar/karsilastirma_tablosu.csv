@@ -1,0 +1,7 @@
+﻿Model,Eğitilebilir param.,Dondurulan katmanlar,Dönem (ort.),Süre/tohum (dk),Açısal hata · doğrulama,Açısal hata · test,MAE · test,RMSE · test
+Baseline · ortalama tahminci,0,–,–,–,8.53 ± 0.00,9.88 ± 0.00,6.34 ± 0.00,7.78 ± 0.00
+Baseline · Ridge regresyon,6.489,–,–,–,6.84 ± 0.00,7.20 ± 0.00,4.60 ± 0.00,5.85 ± 0.00
+A · sıfırdan CNN,2.238.915,yok,10.0,0.9,**5.15 ± 0.04**,6.22 ± 0.11,3.96 ± 0.07,5.05 ± 0.09
+B1 · öznitelik çıkarma,66.307,conv1–layer4 (tüm omurga),9.7,3.1,7.22 ± 0.05,7.27 ± 0.19,4.58 ± 0.12,5.99 ± 0.16
+B2 · kısmi ince ayar (layer4),8.460.035,conv1–layer3,9.0 (+9.7 B1),3.8,5.34 ± 0.11,5.63 ± 0.03,3.56 ± 0.02,4.55 ± 0.03
+B3 · tam ince ayar,11.242.819,yok,9.3 (+9.7 B1),8.2,5.25 ± 0.04,**5.55 ± 0.07**,**3.52 ± 0.04**,**4.47 ± 0.07**

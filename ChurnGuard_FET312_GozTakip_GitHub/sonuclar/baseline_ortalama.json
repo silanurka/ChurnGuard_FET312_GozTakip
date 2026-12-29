@@ -1,0 +1,22 @@
+{
+  "model": "Ortalama tahminci",
+  "egitilebilir_param": 0,
+  "dondurulan": "-",
+  "donem": "-",
+  "dogrulama": {
+    "acisal_hata": 8.532809478328534,
+    "mae": 5.501456641221957,
+    "rmse": 6.565079915477476
+  },
+  "test": {
+    "acisal_hata": 9.883052680141367,
+    "mae": 6.34228249994919,
+    "rmse": 7.7812638833201335
+  },
+  "tohumlar": [
+    0,
+    1,
+    2
+  ],
+  "std_sifir": true
+}

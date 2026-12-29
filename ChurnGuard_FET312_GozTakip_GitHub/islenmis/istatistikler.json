@@ -1,0 +1,23 @@
+{
+  "piksel_ortalama": 0.505611910389296,
+  "piksel_std": 0.2901531259163506,
+  "kafa_ortalama": [
+    0.19593697786331177,
+    -0.06653181463479996
+  ],
+  "kafa_std": [
+    0.23294895887374878,
+    0.1514587551355362
+  ],
+  "imagenet_ortalama": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "imagenet_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "not": "İstatistikler yalnızca eğitim kümesinden (p00–p10) hesaplandı."
+}
