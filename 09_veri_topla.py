@@ -104,10 +104,8 @@ def main():
             pass
 
     bul = demo.landmarker_kur()
-    kap = cv2.VideoCapture(arg.kamera, cv2.CAP_DSHOW) if os.name == "nt" else cv2.VideoCapture(arg.kamera)
-    kap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280); kap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
-    ok, kare = kap.read()
-    if not ok or kare is None:
+    kap, kare = demo.kamera_ac(arg.kamera)
+    if kap is None:
         raise SystemExit("Kamera açılamadı. Başka bir uygulama kullanıyor olabilir (demo/klavyeyi kapatın).")
     h, w = kare.shape[:2]
     kamera = np.array([[w, 0, w / 2], [0, w, h / 2], [0, 0, 1]], dtype=np.float64)

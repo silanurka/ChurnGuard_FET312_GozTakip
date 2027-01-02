@@ -256,6 +256,26 @@ def ok_ciz(goruntu, bas3d, yon, kamera, uzunluk, renk, kalinlik):
 
 
 # ============================================================ ana döngü
+
+def kamera_ac(no=0, genislik=1280, yukseklik=720):
+    """Kamerayı sağlam biçimde açar: önce istenen numara, sonra 0-3; Windows'ta DSHOW, MSMF ve varsayılan arka uç.
+    Döndürür: (kap, ilk_kare) ya da (None, None)."""
+    arkalar = [cv2.CAP_DSHOW, cv2.CAP_MSMF, cv2.CAP_ANY] if os.name == "nt" else [cv2.CAP_ANY]
+    for i in [no] + [k for k in range(4) if k != no]:
+        for a in arkalar:
+            kap = cv2.VideoCapture(i, a)
+            if not kap.isOpened():
+                kap.release(); continue
+            kap.set(cv2.CAP_PROP_FRAME_WIDTH, genislik); kap.set(cv2.CAP_PROP_FRAME_HEIGHT, yukseklik)
+            for _ in range(15):                       # bazı kameralar ilk kareleri boş verir
+                ok, kare = kap.read()
+                if ok and kare is not None:
+                    print(f"Kamera açıldı (numara {i})")
+                    return kap, kare
+                time.sleep(0.1)
+            kap.release()
+    return None, None
+
 def main():
     ap = argparse.ArgumentParser(description="Canlı bakış yönü tahmini")
     ap.add_argument("--model", choices=["A", "B3"], default="B3")
@@ -268,9 +288,8 @@ def main():
     bul = landmarker_kur()
 
     # Windows'ta DirectShow daha hızlı açılır; Mac/Linux'ta varsayılan arka uç kullanılır
-    kap = cv2.VideoCapture(arg.kamera, cv2.CAP_DSHOW) if os.name == "nt" else cv2.VideoCapture(arg.kamera)
-    kap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280); kap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
-    if not kap.isOpened():
+    kap, _ = kamera_ac(arg.kamera)
+    if kap is None:
         raise SystemExit("Kamera açılamadı. Başka bir uygulama kamerayı kullanıyor olabilir.")
     ok, kare = kap.read()
     if not ok or kare is None:

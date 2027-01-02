@@ -78,13 +78,13 @@ Not defterleri **sırayla** çalıştırılmalı: `01 → 02 → 03 → 04 → 0
    ```python
    from google.colab import drive; drive.mount("/content/drive")
    %cd /content/drive/MyDrive
-   !git clone https://github.com/Silanurka/ChurnGuard_FET312_GozTakip.git
+   !git clone https://github.com/ozlemkarakus/ChurnGuard_FET312_GozTakip.git
    ```
 3. Drive'dan `ChurnGuard_FET312_GozTakip/01_veri_hazirlama.ipynb` dosyasını Colab ile açın. *Çalışma zamanı → Çalışma zamanı türünü değiştir → T4 GPU* seçin ve **Tümünü çalıştır** deyin. Her not defterinin ikinci hücresi Drive'ı bağlar ve doğru klasöre geçer. Sonra 02, 03, 04 ve 05 için aynısını yapın.
 
 ### B) Yerel bilgisayar
 ```bash
-git clone https://github.com/Silanurka/ChurnGuard_FET312_GozTakip.git
+git clone https://github.com/ozlemkarakus/ChurnGuard_FET312_GozTakip.git
 cd ChurnGuard_FET312_GozTakip
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124   # GPU'nuza uygun CUDA sürümü
 pip install -r requirements.txt

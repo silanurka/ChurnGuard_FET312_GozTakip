@@ -24,11 +24,9 @@ class BakisKaynagi:
         self.tahminciler = {model_ad: demo.Tahminci(model_ad)}
         self.aktif = model_ad
         self.bul = demo.landmarker_kur()
-        self.kap = cv2.VideoCapture(kamera_no, cv2.CAP_DSHOW) if os.name == "nt" else cv2.VideoCapture(kamera_no)
-        self.kap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280); self.kap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
-        ok, kare = self.kap.read()
-        if not ok or kare is None:
-            raise SystemExit("Kamera açılamadı. Başka bir uygulama kullanıyor olabilir (06 demoyu kapatın).")
+        self.kap, kare = demo.kamera_ac(kamera_no)
+        if self.kap is None:
+            raise SystemExit("Kamera açılamadı. Tüm kamera numaraları denendi. Kamerayı kullanan uygulamaları kapatın ve Windows kamera izinlerini kontrol edin.")
         h, w = kare.shape[:2]
         self.kamera = np.array([[w, 0, w / 2], [0, w, h / 2], [0, 0, 1]], dtype=np.float64)
         self.t0, self.son_ms = time.time(), -1
